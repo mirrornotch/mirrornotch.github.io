@@ -42,12 +42,24 @@
       <h2 id="features">What it does</h2>
       <div class="grid">
         <div class="card">
+          <video class="demo" muted loop playsinline preload="metadata" poster="assets/demo/island.jpg" aria-hidden="true"><source src="assets/demo/island.webm" type="video/webm"><source src="assets/demo/island.mp4" type="video/mp4"></video>
           <h3>Music in the island</h3>
           <p>Whatever is playing on your Mac, from a music app to a video in the browser, appears in the Dynamic Island with its artwork. Play, pause and skip from the island, and set your Mac's volume from your iPhone.</p>
         </div>
         <div class="card">
+          <video class="demo" muted loop playsinline preload="metadata" poster="assets/demo/swing.jpg" aria-hidden="true"><source src="assets/demo/swing.webm" type="video/webm"><source src="assets/demo/swing.mp4" type="video/mp4"></video>
           <h3>Swing to paste</h3>
           <p>Copy something on your iPhone, open Mirror Notch and flick the top edge away from you: your Mac pastes it where you're typing. Send several at once and one flick pastes them all. Swipe an item on the shelf to paste that one instead.</p>
+        </div>
+        <div class="card">
+          <video class="demo" muted loop playsinline preload="metadata" poster="assets/demo/pc.jpg" aria-hidden="true"><source src="assets/demo/pc.webm" type="video/webm"><source src="assets/demo/pc.mp4" type="video/mp4"></video>
+          <h3>Your Windows PC too</h3>
+          <p>Mirror Notch for Windows brings your PC to your iPhone: its copies and screenshots, what's playing, its battery and volume. Swing to paste works there too, and your Mac and PC hand copies to each other directly, even with your iPhone in your pocket.</p>
+        </div>
+        <div class="card">
+          <video class="demo" muted loop playsinline preload="metadata" poster="assets/demo/watch.jpg" aria-hidden="true"><source src="assets/demo/watch.webm" type="video/webm"><source src="assets/demo/watch.mp4" type="video/mp4"></video>
+          <h3>On your wrist</h3>
+          <p>Mirror Notch on Apple Watch shows what's next to paste and what's playing on your Mac, with buttons to paste, take, skip a track or start a timer. Turn on Swing and a flick of the wrist pastes.</p>
         </div>
         <div class="card">
           <h3>Drop it on the notch</h3>
@@ -60,14 +72,6 @@
         <div class="card">
           <h3>Private by design</h3>
           <p>Your iPhone and Mac talk directly over your Wi‑Fi and Bluetooth. No account, no tracking, and nothing you send between them goes to a server. You pair them by comparing a code on both screens, and from then on everything between them is encrypted.</p>
-        </div>
-        <div class="card">
-          <h3>Your Windows PC too</h3>
-          <p>Mirror Notch for Windows brings your PC to your iPhone: its copies and screenshots, what's playing, its battery and volume. Swing to paste works there too, and your Mac and PC hand copies to each other directly, even with your iPhone in your pocket.</p>
-        </div>
-        <div class="card">
-          <h3>On your wrist</h3>
-          <p>Mirror Notch on Apple Watch shows what's next to paste and what's playing on your Mac, with buttons to paste, take, skip a track or start a timer. Turn on Swing and a flick of the wrist pastes.</p>
         </div>
         <div class="card">
           <h3>Widget and Shortcuts</h3>
@@ -109,5 +113,16 @@
     <span>iPhone, Mac and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries. Windows is a trademark of the Microsoft group of companies.</span>
   </footer>
 </div>
+<script>
+  // The feature cards' scenes play while they are on screen; with Reduce Motion they stay still frames.
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) e.target.play().catch(function () {}); else e.target.pause(); });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('video.demo').forEach(function (v) { seen.observe(v); });
+  })();
+</script>
 </body>
 </html>

@@ -64,6 +64,7 @@ h2 { font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 20p
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; }
 .card h3 { margin: 0 0 6px; font-size: 19px; }
 .card p { margin: 0; color: var(--muted); }
+.card .demo { display: block; width: 100%; height: auto; aspect-ratio: 816 / 472; margin: 0 0 18px; border-radius: 8.1% / 14.2%; background: #111317; }
 
 ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 ol.steps li { counter-increment: step; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; color: var(--muted); }
