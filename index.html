@@ -19,8 +19,9 @@
 </head>
 <body>
 <div class="wrap">
-  <header class="site">
+  <header class="site stick">
     <a class="brand" href="./"><img src="assets/icon-256.png" alt="" width="28" height="28">Mirror Notch</a>
+    <a class="button primary pin" href="https://apps.apple.com/app/id6834769938"><span class="long">iPhone app on the&nbsp;</span>App Store</a>
     <nav><a href="privacy/">Privacy</a><a href="support/">Support</a></nav>
   </header>
 
@@ -118,6 +119,19 @@
   </footer>
 </div>
 <script>
+  // The header stays on top: a bar behind it once the page scrolls, the App Store button once the download buttons are gone.
+  (function () {
+    var header = document.querySelector('header.site'), actions = document.querySelector('.hero .actions');
+    if (!header || !actions) return;
+    var queued = false;
+    function update() {
+      queued = false;
+      header.classList.toggle('scrolled', window.scrollY > 4);
+      header.classList.toggle('pinned', actions.getBoundingClientRect().bottom < header.offsetHeight);
+    }
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  })();
   // The feature cards' scenes play while they are on screen; with Reduce Motion they stay still frames.
   (function () {
     if (!('IntersectionObserver' in window)) return;
