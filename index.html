@@ -3,144 +3,182 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mirror Notch: your Mac's notch, live on your iPhone</title>
-  <meta name="description" content="Mirror Notch shows what's playing on your Mac, its battery and whatever you drop on the notch in your iPhone's Dynamic Island, with controls that reach back to your Mac.">
-  <meta name="theme-color" content="#1A3987">
+  <title>Mirror Notch: your Mac's notch, on your iPhone</title>
+  <meta name="description" content="Mirror Notch puts what's playing on your Mac or PC, its battery and the files you drop on the notch or the top bar into your iPhone's Dynamic Island.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#131311" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://mirrornotch.github.io/">
-  <link rel="icon" href="assets/favicon-64.png" type="image/png">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/IBMPlexSans-Medium-Latin1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Mirror Notch">
-  <meta property="og:description" content="Your Mac's notch, live on your iPhone.">
+  <meta property="og:description" content="Your Mac's notch, on your iPhone.">
   <meta property="og:url" content="https://mirrornotch.github.io/">
   <meta property="og:image" content="https://mirrornotch.github.io/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <script src="assets/site.js" defer></script>
 </head>
 <body>
-<div class="wrap">
-  <header class="site stick">
-    <a class="brand" href="./"><img src="assets/icon-256.png" alt="" width="28" height="28">Mirror Notch</a>
-    <a class="button primary pin" href="https://apps.apple.com/app/id6834769938"><span class="long">iPhone app on the&nbsp;</span>App Store</a>
-    <nav><a href="privacy/">Privacy</a><a href="support/">Support</a></nav>
+<div class="top"><div class="wrap">
+  <header class="site has-menu">
+    <a class="brand" href="./"><svg viewBox="0 0 112 112" aria-hidden="true"><rect x="2" y="2" width="108" height="108" rx="25" fill="none" stroke="currentColor" stroke-width="5" opacity=".35"/><rect x="28" y="22" width="56" height="17" rx="8.5" fill="currentColor"/><circle cx="56" cy="56" r="6.5" style="fill:var(--amber)"/><rect x="38" y="72" width="36" height="14" rx="7" fill="currentColor"/></svg>Mirror Notch</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 11h16M4 16h10"/></svg></button>
+    <nav id="menu" aria-label="Main"><a href="#features">What it does</a><a href="#start">Getting started</a><a href="#needs">What you need</a><a href="support/">Support</a></nav>
+    <a class="btn s sm store" href="https://apps.apple.com/app/id6834769938">Buy on the App Store</a>
   </header>
+</div></div>
 
+<div class="wrap">
   <main>
     <section class="hero">
-      <img class="icon" src="assets/icon-256.png" alt="Mirror Notch app icon" width="112" height="112">
-      <h1>Mirror Notch</h1>
-      <p class="lead">Your Mac's notch, <em>live on your iPhone</em>.</p>
-      <p class="sub">What's playing, your Mac's battery and whatever you drop on the notch show up in the Dynamic Island, with controls that reach back to your Mac.</p>
-      <div class="actions">
-        <a class="button primary" href="https://github.com/mirrornotch/mirrornotch.github.io/releases/latest/download/MirrorNotch.dmg">Download for Mac</a>
-        <a class="button primary" href="https://apps.apple.com/app/id6834769938">iPhone app on the App Store</a>
-        <a class="button ghost" href="https://github.com/mirrornotch/mirrornotch.github.io/releases/latest/download/MirrorNotch-Windows.zip">Download for Windows</a>
+      <div class="copy">
+        <h1>Your Mac's notch, on your iPhone.</h1>
+        <p class="sub m">Mirror Notch puts what's playing on your Mac or PC, its battery and the files you drop on the notch or the top bar into your iPhone's Dynamic Island.<span class="wide"> Tap pause on the iPhone and the computer pauses.</span></p>
+        <div class="get">
+          <a class="btn p w" href="https://apps.apple.com/app/id6834769938">Buy on the App Store</a>
+          <p class="note m narrow">The Mac and Windows apps are free: open this page on your computer to get them.</p>
+          <p class="line m wide">Get the free app for your Mac or PC.</p>
+          <a class="btn s w" href="https://github.com/mirrornotch/mirrornotch.github.io/releases/latest/download/MirrorNotch.dmg">Download for Mac</a>
+          <a class="btn s w" href="https://github.com/mirrornotch/mirrornotch.github.io/releases/latest/download/MirrorNotch-Windows.zip">Download for Windows</a>
+          <span class="cap m wide">macOS 14 or later</span>
+          <span class="cap m wide">Windows 10 or 11, 64-bit</span>
+        </div>
       </div>
-      <p class="note">Mac app: free, macOS 14 or later · iPhone app: $3.99, iOS 17.2 or later · Windows app: free, beta, Windows 10 or 11</p>
+
+      <div class="art hero-art wide" role="img" aria-label="Drawing: the open notch on a Mac and the Dynamic Island on an iPhone play the same song">
+        <div class="u">
+          <svg class="lines" viewBox="0 0 580 440" aria-hidden="true"><path d="M0 1 H580"/><path d="M0 439.25 H580"/><path class="dots" d="M262 158 C 266 196, 290 210, 330 224"/></svg>
+          <div class="k app notch">
+            <img class="cover" src="assets/art.jpg" alt="">
+            <div class="track"><span class="t">Harbour Lights</span><span class="a">Sea Glass</span><span class="time num">1:13<span class="prog"></span>3:34</span></div>
+            <div class="side"><span class="pill">25 min</span><span class="pill">5 min</span><span class="num">80%</span></div>
+          </div>
+          <span class="dot"></span>
+          <div class="phone">
+            <div class="k app island">
+              <div class="row"><img class="cover" src="assets/art.jpg" alt=""><span class="ta"><span class="t">Harbour Lights</span><span class="a">Sea Glass</span></span><span class="num">80%</span></div>
+              <span class="prog"></span>
+              <div class="ctl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 6v12L3 12zM21 6v12l-8.5-6z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 6v12L21 12zM3 6v12l8.5-6z"/></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="art hero-art-s narrow" role="img" aria-label="Drawing: the notch on a Mac and the Dynamic Island on an iPhone play the same song">
+        <div class="u">
+          <svg class="lines" viewBox="0 0 350 200" aria-hidden="true"><path d="M0 0.75 H350"/><path d="M0 199.25 H350"/><path class="dots" d="M150 94 C 152 116, 168 124, 196 132"/></svg>
+          <div class="k app notch"><img class="cover" src="assets/art.jpg" alt=""><span class="ta"><span class="t">Harbour Lights</span><span class="a">Sea Glass</span></span></div>
+          <span class="dot"></span>
+          <div class="phone"><div class="k app island"><img class="cover" src="assets/art.jpg" alt=""><span class="t">Harbour Lights</span></div></div>
+        </div>
+      </div>
     </section>
 
-    <section aria-labelledby="features">
-      <h2 id="features">What it does</h2>
-      <div class="grid">
-        <div class="card">
-          <video class="demo" muted loop playsinline preload="metadata" poster="assets/demo/island.jpg" aria-hidden="true"><source src="assets/demo/island.webm" type="video/webm"><source src="assets/demo/island.mp4" type="video/mp4"></video>
+    <section id="features" class="features" aria-labelledby="features-h">
+      <h2 class="sec" id="features-h">What it does</h2>
+      <div class="big">
+        <div class="feat">
+          <div class="k scene"><img class="demo" src="assets/demo/island.jpg" alt="" width="1038" height="600"></div>
           <h3>Music in the island</h3>
-          <p>Your Mac's music and videos in the Dynamic Island, with play, pause and skip.</p>
+          <p class="m">Music and videos from your Mac or PC in the Dynamic Island, with play, pause and skip.<span class="wide"> Tap pause on the iPhone and the computer pauses.</span></p>
         </div>
-        <div class="card">
-          <video class="demo" muted loop playsinline preload="metadata" poster="assets/demo/swing.jpg" aria-hidden="true"><source src="assets/demo/swing.webm" type="video/webm"><source src="assets/demo/swing.mp4" type="video/mp4"></video>
-          <h3>Swing to paste</h3>
-          <p>Copy on your iPhone, flick it, and your Mac pastes where you're typing.</p>
+        <div class="feat">
+          <div class="k scene"><img class="demo" src="assets/demo/swing.jpg" alt="" width="1038" height="600"></div>
+          <h3>Swing to paste and take</h3>
+          <p class="m">Copy on your iPhone and flick it toward your Mac or PC: it pastes where you're typing.<span class="wide"> Select something there and flick toward you to take it. One flick pastes several photos at once.</span><span class="narrow"> Flick toward you to take what's selected there.</span></p>
         </div>
-        <div class="card">
-          <video class="demo" muted loop playsinline preload="metadata" poster="assets/demo/pc.jpg" aria-hidden="true"><source src="assets/demo/pc.webm" type="video/webm"><source src="assets/demo/pc.mp4" type="video/mp4"></video>
-          <h3>Your Windows PC too</h3>
-          <p>Swing to paste works on a Windows PC too, and your Mac and PC share copies.</p>
+      </div>
+
+      <div class="list">
+        <div class="item">
+          <div class="k pic"><svg viewBox="0 0 176 102" aria-hidden="true"><path d="M6 1 H82" stroke="#ebe8e0" stroke-width="1.4"/><path d="M24 1 V11 Q24 19 32 19 H56 Q64 19 64 11 V1" fill="#000" stroke="#ebe8e0" stroke-width="1.4"/><path d="M94 1 H170" stroke="#ebe8e0" stroke-width="1.4"/><rect x="104" y="7" width="56" height="12" rx="6" fill="none" stroke="#ebe8e0" stroke-width="1.4"/><path d="M88 12 V90" stroke="#2f2e2a" stroke-width="1"/><path d="M37 74 h10 l5 5 v13 h-15z" fill="none" stroke="#ebe8e0" stroke-width="1.4" stroke-linejoin="round"/><path d="M44 64 V34 M39 39 L44 34 L49 39" stroke="#f2b94b" stroke-width="1.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M125 74 h10 l5 5 v13 h-15z" fill="none" stroke="#ebe8e0" stroke-width="1.4" stroke-linejoin="round"/><path d="M132 64 V34 M127 39 L132 34 L137 39" stroke="#f2b94b" stroke-width="1.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+          <div class="text"><h3>The notch and the top bar</h3><p class="m">Drop a file, an image or some text on the Mac's notch or on the bar at the top of a PC's screen, and pick it up on your iPhone.</p></div>
         </div>
-        <div class="card">
-          <video class="demo" muted loop playsinline preload="metadata" poster="assets/demo/watch.jpg" aria-hidden="true"><source src="assets/demo/watch.webm" type="video/webm"><source src="assets/demo/watch.mp4" type="video/mp4"></video>
-          <h3>On your wrist</h3>
-          <p>Paste, take and control the music from Apple Watch, or flick your wrist to paste.</p>
+        <div class="item">
+          <div class="k pic"><svg viewBox="0 0 176 102" aria-hidden="true"><rect x="38" y="34" width="100" height="34" rx="17" fill="none" stroke="#ebe8e0" stroke-width="1.4"/><rect x="50" y="44" width="20" height="14" rx="3" fill="none" stroke="#ebe8e0" stroke-width="1.4"/><path d="M46 63 H74" stroke="#ebe8e0" stroke-width="1.4"/><rect x="104" y="45" width="20" height="11" rx="3" fill="none" stroke="#30d158" stroke-width="1.4"/><rect x="106.5" y="47.5" width="12" height="6" rx="1" fill="#30d158"/><path d="M126 49 v3" stroke="#30d158" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <div class="text"><h3>Battery and timers</h3><p class="m">Your computer's battery in the island and on the Lock Screen, and your Mac's timers too.</p></div>
         </div>
-        <div class="card">
-          <video class="demo" muted loop playsinline preload="metadata" poster="assets/demo/drop.jpg" aria-hidden="true"><source src="assets/demo/drop.webm" type="video/webm"><source src="assets/demo/drop.mp4" type="video/mp4"></video>
-          <h3>Drop it on the notch</h3>
-          <p>Drop a file, an image or some text on the notch and pick it up on your iPhone.</p>
+        <div class="item">
+          <div class="k pic"><img class="demo" src="assets/demo/screens.jpg" alt="" width="520" height="300" loading="lazy"></div>
+          <div class="text"><h3>Your Mac and PC together</h3><p class="m">Pair both, and they hand copies to each other directly. Teach the screens once, and a swing goes to the one you point at.</p></div>
         </div>
-        <div class="card">
-          <video class="demo" muted loop playsinline preload="metadata" poster="assets/demo/glance.jpg" aria-hidden="true"><source src="assets/demo/glance.webm" type="video/webm"><source src="assets/demo/glance.mp4" type="video/mp4"></video>
-          <h3>Your Mac at a glance</h3>
-          <p>Your Mac's battery in the island and on the Lock Screen.</p>
+        <div class="item">
+          <div class="k pic"><img class="demo" src="assets/demo/watch.jpg" alt="" width="520" height="300" loading="lazy"></div>
+          <div class="text"><h3>On your wrist</h3><p class="m">Look at Apple Watch and snap your fingers to paste where its top edge points. Squeeze a fist twice to take a copy of what's selected. Works through the Mac app, on a PC too.</p></div>
         </div>
-        <div class="card">
-          <img class="demo" src="assets/demo/widget.jpg" alt="" loading="lazy">
-          <h3>Widget and Shortcuts</h3>
-          <p>The newest item from your Mac in a widget, and Shortcuts for Back Tap.</p>
+        <div class="item">
+          <div class="k pic"><svg viewBox="0 0 176 102" aria-hidden="true"><rect x="40" y="16" width="96" height="70" rx="16" fill="none" stroke="#ebe8e0" stroke-width="1.4"/><rect x="50" y="26" width="46" height="34" rx="6" fill="none" stroke="#3a3936" stroke-width="1.4"/><circle cx="118" cy="72" r="7" fill="#ebe8e0"/><path d="M104 30 H126 M104 38 H118" stroke="#ebe8e0" stroke-width="1.4" stroke-linecap="round"/></svg><img class="widget-art" src="assets/art.jpg" alt=""></div>
+          <div class="text"><h3>Widget and Shortcuts</h3><p class="m">The newest item from your Mac in a widget, and Shortcuts for Back Tap.</p></div>
         </div>
-        <div class="card">
-          <video class="demo" muted loop playsinline preload="metadata" poster="assets/demo/find.jpg" aria-hidden="true"><source src="assets/demo/find.webm" type="video/webm"><source src="assets/demo/find.mp4" type="video/mp4"></video>
-          <h3>Private by design</h3>
-          <p>Direct over Wi‑Fi and Bluetooth, encrypted, with no account and no server.</p>
+        <div class="item">
+          <div class="k pic"><img class="demo" src="assets/demo/network.jpg" alt="" width="520" height="300" loading="lazy"></div>
+          <div class="text"><h3>Only between your devices</h3><p class="m">They talk directly over Wi‑Fi and Bluetooth, encrypted. You don't need an account, and nothing goes through a server.</p></div>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="start">
-      <h2 id="start">Getting started</h2>
-      <ol class="steps">
-        <li><strong>Get the Mac or Windows app</strong>On a Mac, move Mirror Notch to Applications and open it: it lives in the notch. On Windows, unzip it and open MirrorNotch.exe. It is not signed yet, so if Windows says it protected your PC, choose More info, then Run anyway, and allow it on private networks.</li>
-        <li><strong>Open it on your iPhone</strong>Install Mirror Notch from the App Store and open it on the same Wi‑Fi network. It finds your Mac or PC.</li>
-        <li><strong>Pair once</strong>Check that the code on your computer matches the one on your iPhone, then confirm Pair on both.</li>
-        <li><strong>Have a Mac and a PC?</strong>Pair the second one in the iPhone app's Settings, under Devices. Your Mac and PC then hand copies to each other directly.</li>
-      </ol>
+    <section id="start" class="start" aria-labelledby="start-h">
+      <div>
+        <h2 class="sec" id="start-h">Getting started</h2>
+        <ol>
+          <li><strong>Get the Mac or Windows app.</strong> On a Mac, move Mirror Notch to Applications and open it: it lives in the notch. On Windows, unzip it and open MirrorNotch.exe. It isn't signed yet, so if Windows says it protected your PC, choose More info, then Run anyway, and allow it on private networks.</li>
+          <li><strong>Open it on your iPhone.</strong> Install Mirror Notch from the App Store and open it on the same Wi‑Fi network. It finds your Mac or PC.</li>
+          <li><strong>Pair once.</strong> Check that the code on your computer matches the one on your iPhone, then confirm Pair on both.</li>
+          <li><strong>Have a Mac and a PC?</strong> In the iPhone app, open Settings and tap Add a computer. Your Mac and PC then hand copies to each other directly.</li>
+        </ol>
+      </div>
+      <div class="art pair-art" role="img" aria-label="Drawing: the notch and the iPhone show the same six-digit code">
+        <div class="u">
+          <svg class="lines" viewBox="0 0 470 560" aria-hidden="true"><path d="M0 1 H470"/><path d="M0 559.25 H470"/></svg>
+          <div class="k app notch"><span class="q">Pair with “My iPhone”?</span><span class="num">482 913</span></div>
+          <div class="phone">
+            <span class="isl"></span>
+            <div class="app bar"><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"/></svg></span><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.05 10.11 L21.58 10.48 L21.58 13.52 L19.05 13.89 L18.32 15.65 L19.85 17.70 L17.70 19.85 L15.65 18.32 L13.89 19.05 L13.52 21.58 L10.48 21.58 L10.11 19.05 L8.35 18.32 L6.30 19.85 L4.15 17.70 L5.68 15.65 L4.95 13.89 L2.42 13.52 L2.42 10.48 L4.95 10.11 L5.68 8.35 L4.15 6.30 L6.30 4.15 L8.35 5.68 L10.11 4.95 L10.48 2.42 L13.52 2.42 L13.89 4.95 L15.65 5.68 L17.70 4.15 L19.85 6.30 L18.32 8.35Z"/><circle cx="12" cy="12" r="3.2"/></svg></span></div>
+            <span class="app title">Mirror Notch</span>
+            <span class="scrim"></span>
+            <div class="app sheet">
+              <span class="head">Pair with “My Mac”?<span class="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span></span>
+              <svg class="dev" viewBox="0 0 44 26" aria-hidden="true"><rect x="3" y="2" width="26" height="17" rx="2.5"/><path d="M0 22 H32"/><rect x="33" y="8" width="10" height="16" rx="2.5"/></svg>
+              <span class="code num">482 913</span>
+              <span class="hint">Pair only if the Mac's notch<br>shows the same code.</span>
+              <span class="ok">Pair</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section aria-labelledby="needs">
-      <h2 id="needs">What you need</h2>
+    <section id="needs" class="needs" aria-labelledby="needs-h">
+      <h2 class="sec" id="needs-h">What you need</h2>
+      <div class="rule"></div>
       <dl class="req">
-        <dt>iPhone</dt>
-        <dd>iOS 17.2 or later. The Dynamic Island needs iPhone 14 Pro or later, except iPhone 16e and iPhone 17e. On other models Mirror Notch shows on the Lock Screen.</dd>
-        <dt>Mac</dt>
-        <dd>macOS 14 or later. Made for MacBook models with a notch.</dd>
-        <dt>Windows PC</dt>
-        <dd>Windows 10 (version 1809) or later, 64-bit. Works with or without a Mac.</dd>
-        <dt>Apple Watch</dt>
-        <dd>Optional. watchOS 10 or later, paired with the iPhone.</dd>
-        <dt>Connection</dt>
-        <dd>iPhone and your Mac or PC on the same Wi‑Fi network, with Bluetooth on.</dd>
+        <dt>iPhone</dt><dd>iOS 17.2 or later. The Dynamic Island needs iPhone 14 Pro or later, except iPhone 16e and iPhone 17e. On other models Mirror Notch shows on the Lock Screen.</dd>
+        <dt>Mac</dt><dd>macOS 14 or later. Made for MacBook models with a notch.</dd>
+        <dt>Windows PC</dt><dd>Windows 10 (version 1809) or later, 64-bit. Works with or without a Mac.</dd>
+        <dt>Apple Watch</dt><dd>Optional. watchOS 10 or later, paired with the iPhone. The gestures need the Mac app.</dd>
+        <dt>Connection</dt><dd>iPhone and your Mac or PC on the same Wi‑Fi network. Bluetooth on for a Mac.</dd>
       </dl>
+      <div class="row3">
+        <a class="btn p w" href="https://apps.apple.com/app/id6834769938">Buy on the App Store</a>
+        <a class="btn s w" href="https://github.com/mirrornotch/mirrornotch.github.io/releases/latest/download/MirrorNotch.dmg">Download for Mac</a>
+        <a class="btn s w" href="https://github.com/mirrornotch/mirrornotch.github.io/releases/latest/download/MirrorNotch-Windows.zip">Download for Windows</a>
+      </div>
     </section>
   </main>
 
   <footer class="site">
-    <span>Mirror Notch</span>
-    <span><a href="privacy/">Privacy Policy</a> · <a href="support/">Support</a></span>
-    <span>iPhone, Mac and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries. Windows is a trademark of the Microsoft group of companies.</span>
+    <a class="brand" href="./"><svg viewBox="0 0 112 112" aria-hidden="true"><rect x="2" y="2" width="108" height="108" rx="25" fill="none" stroke="currentColor" stroke-width="5" opacity=".35"/><rect x="28" y="22" width="56" height="17" rx="8.5" fill="currentColor"/><circle cx="56" cy="56" r="6.5" style="fill:var(--amber)"/><rect x="38" y="72" width="36" height="14" rx="7" fill="currentColor"/></svg>Mirror Notch</a>
+    <a class="m" href="privacy/">Privacy Policy</a>
+    <a class="m" href="support/">Support</a>
+    <span class="tm m">iPhone, Mac and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries. Windows is a trademark of the Microsoft group of companies.</span>
   </footer>
 </div>
-<script>
-  // The header stays on top: a bar behind it once the page scrolls, the App Store button once the download buttons are gone.
-  (function () {
-    var header = document.querySelector('header.site'), actions = document.querySelector('.hero .actions');
-    if (!header || !actions) return;
-    var queued = false;
-    function update() {
-      queued = false;
-      header.classList.toggle('scrolled', window.scrollY > 4);
-      header.classList.toggle('pinned', actions.getBoundingClientRect().bottom < header.offsetHeight);
-    }
-    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
-    update();
-  })();
-  // The feature cards' scenes play while they are on screen; with Reduce Motion they stay still frames.
-  (function () {
-    if (!('IntersectionObserver' in window)) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var seen = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) e.target.play().catch(function () {}); else e.target.pause(); });
-    }, { threshold: 0.3 });
-    document.querySelectorAll('video.demo').forEach(function (v) { seen.observe(v); });
-  })();
-</script>
 </body>
 </html>
