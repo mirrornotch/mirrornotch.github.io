@@ -1,5 +1,6 @@
 /* Mirror Notch site, the redesign of December 2026 (the boards on the canvas page «Сайт»). Dark by default, light when
-   the system asks for it. The notch, the island and the lesson scenes stay black in both. */
+   the system asks for it; the theme button forces either for the visit (data-theme on <html>, nothing stored). The
+   notch, the island and the lesson scenes stay black in both. */
 
 @font-face { font-family: "Plex"; src: url("fonts/IBMPlexSans-Regular-Latin1.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Plex"; src: url("fonts/IBMPlexSans-Medium-Latin1.woff2") format("woff2"); font-weight: 500; font-display: swap; }
@@ -10,19 +11,27 @@
 @font-face { font-family: "Plex Mono"; src: url("fonts/IBMPlexMono-Regular-Latin1.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 :root {
-  color-scheme: dark;
-  --bg: #131311; --cell: #1c1b19; --raise: #2a2926; --frame: #2a2926; --line: #34332f; --phone: #1a1917;
-  --text: #ebe8e0; --muted: #a39f96; --btn: #ebe8e0; --btntext: #131311; --amber: #f2b94b; --amtext: #f2b94b;
   --plex: "Plex", "Plex Pi", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --mono: "Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --sf: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
 }
+/* Dark: the system's, no preference, or forced. Light: the system's while nothing is forced, or forced. */
+:root, :root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131311; --cell: #1c1b19; --raise: #2a2926; --frame: #2a2926; --line: #34332f; --phone: #1a1917;
+  --text: #ebe8e0; --muted: #a39f96; --btn: #ebe8e0; --btntext: #131311; --amber: #f2b94b; --amtext: #f2b94b;
+}
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme]) {
     color-scheme: light;
     --bg: #f4f2ec; --cell: #fdfcf9; --raise: #e8e4db; --frame: #d3cfc5; --line: #dcd8ce; --phone: #e9e6de;
     --text: #17171a; --muted: #5e5c57; --btn: #17171a; --btntext: #f4f2ec; --amber: #b07208; --amtext: #8a5a00;
   }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f2ec; --cell: #fdfcf9; --raise: #e8e4db; --frame: #d3cfc5; --line: #dcd8ce; --phone: #e9e6de;
+  --text: #17171a; --muted: #5e5c57; --btn: #17171a; --btntext: #f4f2ec; --amber: #b07208; --amtext: #8a5a00;
 }
 /* Always black: the notch, the island, the scenes. */
 .k {
@@ -32,7 +41,7 @@
 }
 
 * { box-sizing: border-box; }
-html { background: var(--bg); overflow-x: clip; }
+html { background: var(--bg); overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
   font: 400 16px/1.55 var(--plex);
@@ -70,12 +79,31 @@ p, li, dd { text-wrap: pretty; }
 .top { position: sticky; top: 0; z-index: 20; background: var(--bg); }
 header.site { position: relative; display: flex; align-items: center; gap: 32px; height: 84px; border-bottom: 1px solid var(--frame); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 16px; white-space: nowrap; }
-.brand svg { width: 24px; height: 24px; }
+.brand svg { width: 28px; height: 28px; }
 header.site nav { display: flex; gap: 28px; margin-left: auto; font-size: 14.5px; }
 header.site nav a { color: var(--muted); text-decoration: none; }
 header.site nav a:hover, header.site nav a[aria-current] { color: var(--text); }
 .menu-btn { display: none; margin-left: auto; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; align-items: center; justify-content: center; }
 .menu-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+
+/* The theme button (the app's circle.lefthalf.filled) and its menu: System, Light, Dark. */
+.theme { position: relative; margin-right: -20px; }
+.theme-btn { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--raise); color: var(--text); cursor: pointer; }
+.theme-btn svg { width: 18px; height: 18px; }
+.theme-btn circle { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.theme-btn path { fill: currentColor; }
+.theme-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 40; display: flex; flex-direction: column; min-width: 168px; padding: 6px; border-radius: 14px; background: var(--cell); box-shadow: 0 0 0 1px var(--line), 0 12px 32px rgba(0, 0, 0, .28); }
+.theme-menu[hidden] { display: none; }
+.theme-menu button { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px 0 10px; border: 0; border-radius: 9px; background: none; color: var(--text); font: 400 15px/1 var(--plex); text-align: left; cursor: pointer; }
+.theme-menu button:hover, .theme-menu button:focus-visible { background: var(--raise); outline: none; }
+.theme-menu svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+.theme-menu [aria-checked="true"] svg { visibility: visible; }
+@media (hover: hover) { .theme-btn:hover { background: color-mix(in srgb, var(--raise) 84%, var(--text)); } }
+
+/* The switch, as in the app: the new theme grows in a circle from the button (site.js animates the clip-path).
+   Reduce Motion: the default cross-fade, 0.3 s. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+html.vt-reveal::view-transition-old(root), html.vt-reveal::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 main section, .doc h2, .doc h3 { scroll-margin-top: 104px; }
 
@@ -251,14 +279,16 @@ footer.site .tm { margin-left: auto; max-width: 440px; font-size: 12.5px; line-h
   .wide { display: none; }
   .narrow { display: revert; }
   .top { position: static; }
-  header.site { height: 52px; gap: 10px; border-bottom: 0; }
-  .brand { font-size: 15px; }
-  .brand svg { width: 22px; height: 22px; }
+  header.site { height: 56px; gap: 10px; border-bottom: 0; }
+  .brand { font-size: 16px; }
+  .brand svg { width: 30px; height: 30px; }
   header.site .store { display: none; }
-  .has-menu .menu-btn { display: flex; }
+  .theme { margin-right: 0; }
+  header.site.has-menu .theme { margin-left: auto; }
+  .has-menu .menu-btn { display: flex; order: 1; margin-left: 0; }
   header.site.has-menu nav { display: none; }
   header.site.has-menu.open nav {
-    display: flex; flex-direction: column; gap: 0; position: absolute; top: 52px; left: -20px; right: -20px; z-index: 30;
+    display: flex; flex-direction: column; gap: 0; position: absolute; top: 56px; left: -20px; right: -20px; z-index: 30;
     padding: 4px 20px 12px; background: var(--bg); border-bottom: 1px solid var(--frame); font-size: 16px;
   }
   header.site.has-menu.open nav a { padding: 11px 0; color: var(--text); }
@@ -268,9 +298,9 @@ footer.site .tm { margin-left: auto; max-width: 440px; font-size: 12.5px; line-h
   .hero { padding-top: 26px; gap: 24px; }
   .hero .copy { gap: 16px; }
   .hero h1 { font-size: 40px; line-height: 1.04; }
-  .hero .sub { font-size: 16px; }
+  .hero .sub { font-size: 18px; line-height: 1.5; }
   .get { grid-template-columns: 1fr; row-gap: 8px; margin-top: 6px; }
-  .get .note { margin: 4px 0 6px; font-size: 13.5px; line-height: 1.55; }
+  .get .note { margin: 4px 0 6px; font-size: 14.5px; line-height: 1.5; }
   .hero .hero-art-s { display: block; }
 
   h2.sec { font-size: 24px; }
@@ -279,38 +309,48 @@ footer.site .tm { margin-left: auto; max-width: 440px; font-size: 12.5px; line-h
   .big .feat { gap: 0; }
   .scene { border-radius: 19px; }
   .scene .play { left: 12px; bottom: 12px; width: 24px; height: 24px; }
-  .big h3 { margin: 12px 0 4px; font-size: 17px; }
-  .big p { font-size: 14px; line-height: 1.5; }
+  .big h3 { margin: 12px 0 4px; font-size: 18px; }
+  .big p { font-size: 16px; line-height: 1.5; }
   .list { gap: 18px; margin-top: 32px; }
   .item { grid-template-columns: 104px 1fr; gap: 14px; }
   .pic { width: 104px; height: 60px; border-radius: 10px; }
   .pic > svg { width: 104px; height: 60px; }
   .pic .widget-art { left: 30px; top: 16px; width: 26px; height: 19px; border-radius: 3px; }
-  .item h3 { margin: 0 0 -2px; font-size: 15px; }
-  .item p { font-size: 13.5px; line-height: 1.45; }
+  .item h3 { margin: 0 0 -2px; font-size: 17px; }
+  .item p { font-size: 16px; line-height: 1.5; }
 
   .start { padding-top: 56px; gap: 32px; }
-  .start ol { margin-top: 18px; gap: 14px; font-size: 14.5px; line-height: 1.55; }
+  .start ol { margin-top: 18px; gap: 14px; font-size: 16px; line-height: 1.55; }
 
   .needs { padding-top: 56px; }
   .needs .rule { margin-top: 10px; }
-  dl.req { display: block; font-size: 13.5px; line-height: 1.42; }
+  dl.req { display: block; font-size: 16px; line-height: 1.5; }
   dl.req dt { padding: 9px 0 0; border-bottom: 0; }
   dl.req dd { margin: 2px 0 0; padding: 0 0 9px; }
   .row3 { grid-template-columns: 1fr; gap: 8px; margin-top: 16px; }
 
-  footer.site { margin-top: 18px; padding: 14px 0 28px; flex-wrap: wrap; gap: 10px 18px; font-size: 13px; }
-  footer.site .brand { font-size: 13px; gap: 7px; }
-  footer.site .tm { margin-left: 0; flex-basis: 100%; font-size: 12px; }
+  footer.site { margin-top: 18px; padding: 14px 0 28px; flex-wrap: wrap; gap: 10px 18px; font-size: 14px; }
+  footer.site .brand { font-size: 14px; gap: 7px; }
+  footer.site .tm { margin-left: 0; flex-basis: 100%; font-size: 13px; }
 
   .doc-grid { padding-top: 24px; }
   .doc h1 { font-size: 40px; }
   .doc h2.big-h { margin-top: 44px; font-size: 24px; }
-  .doc-body h2, .doc-body h3 { margin: 32px 0 8px; font-size: 17.5px; }
-  .doc p, .doc li { font-size: 15px; line-height: 1.6; }
-  .doc .lead { font-size: 16px; }
+  .doc-body h2, .doc-body h3 { margin: 32px 0 8px; font-size: 19px; }
+  .doc p, .doc li { font-size: 16px; line-height: 1.6; }
+  .doc .lead { font-size: 17px; }
+  .btn.sm { font-size: 14px; }
+  .ai-done { font-size: 14px; }
   .write { flex-wrap: wrap; gap: 8px 14px; }
   .doc-page footer.site { margin-top: 56px; }
+}
+
+/* The narrowest phones: the logo, two links and the theme button still fit the header. */
+@media (max-width: 360px) {
+  .wrap { padding: 0 16px; }
+  header.site { gap: 8px; }
+  header.site nav { gap: 12px; font-size: 14px; }
+  .brand { gap: 8px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
