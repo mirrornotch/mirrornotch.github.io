@@ -1,0 +1,23 @@
+# Mirror Notch
+
+> Mirror Notch puts what's playing on your Mac or Windows PC, its battery and the files you drop on the Mac's notch or the PC's top bar into your iPhone's Dynamic Island. Swing your iPhone toward a computer to paste there, or back to take what is selected. On Apple Watch, snap your fingers to paste and squeeze a fist twice to take a copy. Devices talk directly over Wi-Fi and Bluetooth, encrypted, with no account and no server.
+
+The iPhone app is on the App Store. The Mac and Windows apps come from this site.
+
+## Get it
+
+- [iPhone app on the App Store](https://apps.apple.com/app/id6834769938): iOS 17.2 or later. The Dynamic Island needs iPhone 14 Pro or later, except iPhone 16e and iPhone 17e; other iPhones show Mirror Notch on the Lock Screen.
+- [Mac app (DMG)](https://github.com/mirrornotch/mirrornotch.github.io/releases/latest/download/MirrorNotch.dmg): macOS 14 or later, notarized by Apple. Move it to Applications and open it; swing to paste needs Accessibility for Mirror Notch.
+- [Windows app (zip)](https://github.com/mirrornotch/mirrornotch.github.io/releases/latest/download/MirrorNotch-Windows.zip): Windows 10 (version 1809) or later, 64-bit. Unzip it and open MirrorNotch.exe; it isn't signed yet, so choose More info, then Run anyway, and allow it on private networks.
+- Apple Watch is optional: watchOS 10 or later, and the gestures need the Mac app.
+
+## Pages
+
+- [Home](https://mirrornotch.github.io/): what it does, getting started, what you need.
+- [Getting started](https://mirrornotch.github.io/#start): install, open on the same Wi-Fi, pair once by matching a six-digit code.
+- [Support](https://mirrornotch.github.io/support/): pairing, swing to paste, the PC, the watch gestures, troubleshooting, contact.
+- [Privacy Policy](https://mirrornotch.github.io/privacy/): what the apps handle and where it stays.
+
+## Contact
+
+notchmirrorsupport@icloud.com
