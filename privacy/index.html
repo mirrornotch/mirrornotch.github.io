@@ -4,86 +4,110 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy · Mirror Notch</title>
-  <meta name="description" content="Mirror Notch collects no personal data. Your iPhone and Mac talk to each other directly, and what they exchange stays on your devices.">
-  <meta name="theme-color" content="#1A3987">
+  <meta name="description" content="Mirror Notch collects no personal data. Your iPhone and your Mac or PC talk to each other directly, and what they exchange stays on your devices.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#131311" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://mirrornotch.github.io/privacy/">
-  <link rel="icon" href="../assets/favicon-64.png" type="image/png">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="../assets/favicon-64.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
 </head>
-<body>
-<div class="wrap">
+<body class="doc-page">
+<div class="top"><div class="wrap">
   <header class="site">
-    <a class="brand" href="../"><img src="../assets/icon-256.png" alt="" width="28" height="28">Mirror Notch</a>
-    <nav><a href="./" aria-current="page">Privacy</a><a href="../support/">Support</a></nav>
+    <a class="brand" href="../"><svg viewBox="0 0 112 112" aria-hidden="true"><rect x="2" y="2" width="108" height="108" rx="25" fill="none" stroke="currentColor" stroke-width="5" opacity=".35"/><rect x="28" y="22" width="56" height="17" rx="8.5" fill="currentColor"/><circle cx="56" cy="56" r="6.5" style="fill:var(--amber)"/><rect x="38" y="72" width="36" height="14" rx="7" fill="currentColor"/></svg>Mirror Notch</a>
+    <nav aria-label="Main"><a href="./" aria-current="page">Privacy</a><a href="../support/">Support</a></nav>
+    <a class="btn s sm store" href="https://apps.apple.com/app/id6834769938">Buy on the App Store</a>
   </header>
+</div></div>
 
-  <main class="doc">
-    <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 3, 2026</p>
+<div class="wrap">
+  <main class="doc doc-grid">
+    <div class="doc-intro">
+      <h1>Privacy Policy</h1>
+      <p class="date">Last updated: December 8, 2026</p>
+    </div>
 
-    <h2>The short version</h2>
-    <p>Mirror Notch does not collect personal data. It has no account, no analytics and no ads. Your iPhone and your Mac talk to each other directly, and what they exchange stays on your devices. The developer never receives any of it.</p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#short">The short version</a><a href="#handles">What the app handles</a><a href="#where">Where it goes and where it stays</a><a href="#updates">Updates</a><a href="#permissions">Permissions</a><a href="#third-parties">Third parties</a><a href="#keeping">Keeping and deleting data</a><a href="#website">This website</a><a href="#changes">Changes</a><a href="#contact">Contact</a>
+    </nav>
 
-    <h2>What the app handles</h2>
-    <p>Mirror Notch moves information between your own iPhone and your own Mac:</p>
-    <ul>
-      <li>what's playing on your Mac (title, artist, artwork and playback state) and your Mac's battery level;</li>
-      <li>items you choose to send: text, images and files you drop on the notch, share to Mirror Notch or copy with it, and, if you turn this on, new screenshots from your Mac;</li>
-      <li>commands from your iPhone, such as play, pause, skip or volume;</li>
-      <li>if you turn on Swing to paste, what you last copied on your iPhone, every item of it if you copied several at once: it goes to your Mac when you open Mirror Notch, so a swing can paste it at once. The Mac keeps it in memory for five minutes and puts it on the shelf only when you swing. One swing pastes everything you sent from your iPhone since the last swing, up to five minutes apart, until something else is copied on either device. To recognize the swing, the app reads your iPhone's motion sensors while it is open. Those readings stay on the iPhone and are not kept.</li>
-    </ul>
+    <div class="doc-body">
+      <h2 id="short">The short version</h2>
+      <p class="lead t">Mirror Notch does not collect personal data. It has no account, no analytics and no ads. Your iPhone and your Mac or PC talk to each other directly, and what they exchange stays on your devices. The developer never receives any of it.</p>
 
-    <h2>Where it goes and where it stays</h2>
-    <p>This information travels only over your local network and Bluetooth, between devices you paired yourself. Once paired, everything they exchange is encrypted.</p>
-    <p>It is stored only on your devices, in Mirror Notch's own storage on your iPhone and on your Mac. Pairing keys are kept in the Keychain on each device. Each app also keeps a short technical log on its own device for troubleshooting: events, timings and file names, never the contents of what you copy or send. It stays on the device unless you choose to share it, on the iPhone with About → Share the technical log.</p>
+      <h2 id="handles">What the app handles</h2>
+      <p>Mirror Notch moves information between your own iPhone and your own Mac or Windows PC:</p>
+      <ul>
+        <li>what's playing on your Mac or PC (title, artist, artwork and playback state) and its battery level. If the app playing sound on a PC doesn't tell Windows what it is, Mirror Notch sends the title of that app's window instead;</li>
+        <li>items you choose to send: text, images and files you drop on the notch or on the top bar on a PC, share to Mirror Notch or copy with it;</li>
+        <li>what you copy on your Mac or PC, and new screenshots there unless you turn off Add new screenshots. On a PC, turning off To iPhone in the tray panel keeps both on the PC. Copies that password managers mark as secret stay on the computer;</li>
+        <li>commands from your iPhone or Apple Watch, such as play, pause, skip, volume, paste or take;</li>
+        <li>if you turn on Swing to paste, what you last copied on your iPhone, every item of it if you copied several at once: it goes to each computer you paired when you open Mirror Notch, so a swing can paste it at once. The Mac keeps it in memory for five minutes; a PC keeps text in memory and photos and files in its own folder. Either one puts it on the shelf only when you swing. One swing pastes everything you sent from your iPhone since the last swing, up to five minutes apart, until something else is copied on any of your devices. To recognize the swing, the app reads your iPhone's motion sensors while it is open. Those readings stay on the iPhone and are not kept;</li>
+        <li>if you turn on Gestures on Apple Watch, what the watch's motion sensors and compass read while Mirror Notch is open on it, to recognize a snap of the fingers or two squeezes of the fist and which way the watch points. Those readings stay on the watch and are not kept. Only the paste or take command and that direction go to your Mac, which passes them on to a PC when the watch points at one;</li>
+        <li>if you pair both a Mac and a PC, the copies they hand to each other over your local network.</li>
+      </ul>
 
-    <h2>Update check on the Mac</h2>
-    <p>The Mac app is not distributed through the App Store, so once a day it downloads a small file from this website to see whether a newer version exists. The request contains no information about you or what you use the app for. Like any web request, it reveals your IP address to GitHub, which hosts this site.</p>
+      <h2 id="where">Where it goes and where it stays</h2>
+      <p>This information travels only over your local network and Bluetooth, between devices you paired yourself. A PC uses only the local network. Once paired, everything they exchange is encrypted.</p>
+      <p>It is stored only on your devices, in Mirror Notch's own storage on your iPhone, Mac and PC. Pairing keys are kept in the Keychain on the iPhone and Mac, and on a PC in a file encrypted for your Windows account. Each app also keeps a short technical log on its own device for troubleshooting: events, timings and file names, never the contents of what you copy or send. It stays on the device unless you choose to share it, on the iPhone with Settings → Share the technical log. On a PC, Mirror Notch keeps all of this in the NotchMirror folder in %LOCALAPPDATA%.</p>
 
-    <h2>Permissions</h2>
-    <p>Each permission is used only for the purpose described here:</p>
-    <ul>
-      <li><strong>Local Network and Bluetooth</strong>, on iPhone and Mac: to find your other device and talk to it;</li>
-      <li><strong>Notifications</strong>, on iPhone: to tell you when an item from your Mac is ready to copy;</li>
-      <li><strong>Full Disk Access</strong>, on Mac, optional: to keep photos you copy on your iPhone, which macOS stores in a protected folder;</li>
-      <li><strong>Access to your screenshots</strong>, on Mac, only if Add new screenshots is on: to put new screenshots on the shelf;</li>
-      <li><strong>Paste from Other Apps</strong>, on iPhone, only for Swing to paste: to read what you copied, so your Mac can paste it;</li>
-      <li><strong>Accessibility</strong>, on Mac, only for Swing to paste: to paste into the app you're typing in, the way ⌘V does, and to leave password fields alone.</li>
-    </ul>
-    <p>You can turn any of them off at any time: in Settings on your iPhone, or in System Settings → Privacy &amp; Security on your Mac. Mirror Notch then stops using that access.</p>
+      <h2 id="updates">Updates</h2>
+      <p>The Mac app is not distributed through the App Store, so once a day it downloads a small file from this website to see whether a newer version exists. The request contains no information about you or what you use the app for. Like any web request, it reveals your IP address to GitHub, which hosts this site.</p>
+      <p>The Windows app doesn't check for updates and makes no requests to the internet.</p>
 
-    <h2>Third parties</h2>
-    <p>Mirror Notch shares no data with anyone and contains no third-party analytics, advertising or tracking code.</p>
-    <p>Two Apple features may be involved, and Apple's privacy policy governs them:</p>
-    <ul>
-      <li>If you use Universal Clipboard, text that Mirror Notch puts on the clipboard can travel between your devices through it.</li>
-      <li>If you chose to share analytics with app developers on your iPhone, Apple may give the developer anonymous crash reports.</li>
-    </ul>
+      <h2 id="permissions">Permissions</h2>
+      <p>Each permission is used only for the purpose described here:</p>
+      <ul>
+        <li><b>Local Network and Bluetooth</b>, on iPhone and Mac: to find your other device and talk to it;</li>
+        <li><b>Bluetooth</b>, on Apple Watch, only for its gestures and buttons: to send paste, take and the music controls to your Mac;</li>
+        <li><b>Notifications</b>, on iPhone: to tell you when an item from your Mac is ready to copy;</li>
+        <li><b>Full Disk Access</b>, on Mac, optional: to keep photos you copy on your iPhone, which macOS stores in a protected folder;</li>
+        <li><b>Access to your screenshots</b>, on Mac, only if Add new screenshots is on: to put new screenshots on the shelf;</li>
+        <li><b>Paste from Other Apps</b>, on iPhone, only for Swing to paste: to read what you copied, so your Mac or PC can paste it;</li>
+        <li><b>Accessibility</b>, on Mac, only for Swing to paste and the watch's gestures: to paste into the app you're typing in, the way ⌘V does, and to leave password fields alone;</li>
+        <li><b>Network access</b>, on PC, when Windows Firewall asks: to let your iPhone and Mac reach the PC on your local network.</li>
+      </ul>
+      <p>You can turn any of them off at any time: in Settings on your iPhone, in System Settings → Privacy &amp; Security on your Mac, or in Windows Security → Firewall &amp; network protection on your PC. Mirror Notch then stops using that access. Windows asks for nothing else. Mirror Notch pastes there by pressing Ctrl+V, which needs no permission.</p>
 
-    <h2>Keeping and deleting data</h2>
-    <p>The shelf keeps only the newest items (15 by default, up to 20) and removes older items and their files automatically. You can also:</p>
-    <ul>
-      <li>delete items in the app at any time;</li>
-      <li>stop a phone and Mac from talking to each other: on the Mac, open the gear in the notch, then iPhones → Forget;</li>
-      <li>remove the items the app stores on a device by deleting the app from it.</li>
-    </ul>
-    <p>The developer holds no copy of your data, so there is nothing to delete on the developer's side.</p>
+      <h2 id="third-parties">Third parties</h2>
+      <p>Mirror Notch shares no data with anyone and contains no third-party analytics, advertising or tracking code.</p>
+      <p>Two Apple features may be involved, and Apple's privacy policy governs them:</p>
+      <ul>
+        <li>If you use Universal Clipboard, text that Mirror Notch puts on the clipboard can travel between your devices through it.</li>
+        <li>If you chose to share analytics with app developers on your iPhone, Apple may give the developer anonymous crash reports.</li>
+      </ul>
+      <p>On a PC, Mirror Notch marks what it puts on the clipboard so that Windows' cloud clipboard does not sync it.</p>
 
-    <h2>This website</h2>
-    <p>This site uses no cookies, analytics or third-party scripts. It is hosted on GitHub Pages. GitHub may log technical data such as IP addresses when you visit; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+      <h2 id="keeping">Keeping and deleting data</h2>
+      <p>The shelf keeps only the newest items (15 by default, up to 20 on a Mac) and removes older items and their files automatically. You can also:</p>
+      <ul>
+        <li>delete items in the app at any time;</li>
+        <li>stop a phone and Mac from talking to each other: on the Mac, open the gear in the notch, then iPhones → Forget. For a PC, open Settings in Mirror Notch on the iPhone, tap the PC under Computers, then Forget;</li>
+        <li>remove the items the app stores on a device by deleting the app from it. On a PC, also delete the NotchMirror folder in %LOCALAPPDATA% after you quit Mirror Notch.</li>
+      </ul>
+      <p>The developer holds no copy of your data, so there is nothing to delete on the developer's side.</p>
 
-    <h2>Changes</h2>
-    <p>If this policy changes, the new version will appear on this page with a new date.</p>
+      <h2 id="website">This website</h2>
+      <p>This site uses no cookies, analytics or third-party scripts. It is hosted on GitHub Pages. GitHub may log technical data such as IP addresses when you visit; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
 
-    <h2>Contact</h2>
-    <p>Questions about privacy: <a href="mailto:notchmirrorsupport@icloud.com">notchmirrorsupport@icloud.com</a>.</p>
+      <h2 id="changes">Changes</h2>
+      <p>If this policy changes, the new version will appear on this page with a new date.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>Questions about privacy: <a href="mailto:notchmirrorsupport@icloud.com">notchmirrorsupport@icloud.com</a>.</p>
+    </div>
   </main>
 
   <footer class="site">
-    <span>Mirror Notch</span>
-    <span><a href="./">Privacy Policy</a> · <a href="../support/">Support</a></span>
-    <span>iPhone and Mac are trademarks of Apple Inc., registered in the U.S. and other countries.</span>
+    <a class="brand" href="../"><svg viewBox="0 0 112 112" aria-hidden="true"><rect x="2" y="2" width="108" height="108" rx="25" fill="none" stroke="currentColor" stroke-width="5" opacity=".35"/><rect x="28" y="22" width="56" height="17" rx="8.5" fill="currentColor"/><circle cx="56" cy="56" r="6.5" style="fill:var(--amber)"/><rect x="38" y="72" width="36" height="14" rx="7" fill="currentColor"/></svg>Mirror Notch</a>
+    <a class="m" href="./">Privacy Policy</a>
+    <a class="m" href="../support/">Support</a>
+    <span class="tm m">iPhone, Mac and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries. Windows is a trademark of the Microsoft group of companies.</span>
   </footer>
 </div>
 </body>
