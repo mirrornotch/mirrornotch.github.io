@@ -316,3 +316,9 @@ footer.site .tm { margin-left: auto; max-width: 440px; font-size: 12.5px; line-h
 @media (prefers-reduced-motion: no-preference) {
   .btn { transition: background-color .15s ease; }
 }
+
+/* A prompt to hand to an AI assistant for the install (Getting started). */
+.ai-help { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+.ai-help p { margin: 0 0 12px; }
+.ai-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ai-done { font-size: 13px; min-width: 4em; }

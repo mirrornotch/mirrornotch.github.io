@@ -61,3 +61,19 @@
     mark();
   }
 })();
+
+// "Copy prompt": the install steps for an AI assistant, from a <template>, onto the clipboard.
+(function () {
+  var done = document.querySelector('.ai-done');
+  document.querySelectorAll('[data-copy]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var source = document.getElementById(button.getAttribute('data-copy'));
+      if (!source) return;
+      var text = source.content.textContent.trim();
+      var say = function (word) { if (done) { done.textContent = word; setTimeout(function () { done.textContent = ''; }, 2500); } };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { say('Copied'); }, function () { say('Copy failed'); });
+      } else { say('Copy failed'); }
+    });
+  });
+})();

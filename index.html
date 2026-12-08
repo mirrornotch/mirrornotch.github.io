@@ -133,6 +133,26 @@
           <li><strong>Pair once.</strong> Check that the code on your computer matches the one on your iPhone, then confirm Pair on both.</li>
           <li><strong>Have a Mac and a PC?</strong> In the iPhone app, open Settings and tap Add a computer. Your Mac and PC then hand copies to each other directly.</li>
         </ol>
+        <div class="ai-help">
+          <p class="m">Using an AI assistant? Copy a prompt for it, and it walks you through the install.</p>
+          <div class="ai-row">
+            <button type="button" class="btn s sm" data-copy="ai-mac">Copy prompt for Mac</button>
+            <button type="button" class="btn s sm" data-copy="ai-win">Copy prompt for Windows</button>
+            <span class="ai-done m" aria-live="polite"></span>
+          </div>
+          <template id="ai-mac">Help me install Mirror Notch on my Mac, step by step. Use only these official links.
+1. Download the Mac app: https://github.com/mirrornotch/mirrornotch.github.io/releases/latest/download/MirrorNotch.dmg (notarized by Apple).
+2. Open the DMG, drag Mirror Notch to Applications, then open it from Applications. It shows in the notch at the top of the screen.
+3. Allow Bluetooth when macOS asks. For swing to paste, turn on Mirror Notch in System Settings &gt; Privacy &amp; Security &gt; Accessibility.
+4. On my iPhone, install Mirror Notch from the App Store (https://apps.apple.com/app/id6834769938), open it on the same Wi-Fi network and pair. The six-digit code must match on both screens.
+It needs macOS 14 or later and iOS 17.2 or later. If something goes wrong, use the Support page: https://mirrornotch.github.io/support/</template>
+          <template id="ai-win">Help me install Mirror Notch on my Windows PC, step by step. Use only these official links.
+1. Download the Windows app: https://github.com/mirrornotch/mirrornotch.github.io/releases/latest/download/MirrorNotch-Windows.zip
+2. Unzip it into a folder I keep, for example Documents\Mirror Notch, and open MirrorNotch.exe.
+3. The app isn&#x27;t signed yet, so Windows may say it protected my PC: choose More info, then Run anyway. When Windows asks about the firewall, allow it on private networks only.
+4. On my iPhone, install Mirror Notch from the App Store (https://apps.apple.com/app/id6834769938), open it on the same Wi-Fi network and pair. The six-digit code must match on both screens.
+It needs Windows 10 (version 1809) or later, 64-bit, and iOS 17.2 or later. If something goes wrong, use the Support page: https://mirrornotch.github.io/support/</template>
+        </div>
       </div>
       <div class="art pair-art" role="img" aria-label="Drawing: the notch and the iPhone show the same six-digit code">
         <div class="u">
