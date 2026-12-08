@@ -78,82 +78,66 @@
   });
 })();
 
-// The theme button, as in the iPhone app: System (the system's look; dark when it has none), Light or Dark. Nothing is
-// stored, so every visit starts on System. The new theme grows in a circle from the button (0.6 s, the app's curve);
-// with Reduce Motion it cross-fades; without View Transitions it switches at once.
+// The theme button: one click switches to the other theme, dark or light. The page starts on the system's (dark when it
+// has none); nothing is stored, so every visit starts there again. The colours fade over 0.25 s: every frame sets the
+// theme's variables on <html> between the old and the new values, so the page is painted live (a View Transition
+// snapshot looked soft in Safari). The Web Animation `clock` only keeps the time. With Reduce Motion it switches at once.
 (function () {
-  var wrap = document.querySelector('.theme');
-  if (!wrap) return;
+  var button = document.querySelector('.theme-btn');
+  if (!button) return;
   var root = document.documentElement;
-  var button = wrap.querySelector('.theme-btn');
-  var menu = wrap.querySelector('.theme-menu');
-  var items = Array.prototype.slice.call(menu.querySelectorAll('[data-theme-pick]'));
   var light = window.matchMedia('(prefers-color-scheme: light)');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   var metas = Array.prototype.slice.call(document.querySelectorAll('meta[name="theme-color"]'));
-  var tints = metas.map(function (m) { return m.getAttribute('content'); });
   var bars = { dark: '#131311', light: '#f4f2ec' };
-  var current = 'system';
-  var looks = function (pick) { return pick === 'system' ? (light.matches ? 'light' : 'dark') : pick; };
-
-  var apply = function (pick) {
-    current = pick;
-    if (pick === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', pick);
-    metas.forEach(function (m, i) { m.setAttribute('content', pick === 'system' ? tints[i] : bars[pick]); });
-    items.forEach(function (it) { it.setAttribute('aria-checked', it.getAttribute('data-theme-pick') === pick ? 'true' : 'false'); });
+  var VARS = ['--bg', '--cell', '--raise', '--frame', '--line', '--phone', '--text', '--muted', '--btn', '--btntext', '--amber', '--amtext'];
+  var clock = null;
+  var looks = function () { return root.getAttribute('data-theme') || (light.matches ? 'light' : 'dark'); };
+  var label = function () { button.setAttribute('aria-label', looks() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); };
+  var read = function () {
+    var cs = getComputedStyle(root);
+    return VARS.map(function (v) {
+      var m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(cs.getPropertyValue(v).trim()) ||
+              /^rgb\((\d+), *(\d+), *(\d+)\)$/.exec(cs.getPropertyValue(v).trim());
+      if (!m) return null;
+      return m[0].charAt(0) === '#' ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [+m[1], +m[2], +m[3]];
+    });
   };
-  var isOpen = function () { return !menu.hidden; };
-  var focusItem = function (i) { items[(i + items.length) % items.length].focus(); };
-  var open = function (at) {
-    menu.hidden = false;
-    button.setAttribute('aria-expanded', 'true');
-    focusItem(at === undefined ? items.findIndex(function (it) { return it.getAttribute('aria-checked') === 'true'; }) : at);
+  var clear = function () {
+    VARS.forEach(function (v) { root.style.removeProperty(v); });
+    if (!root.getAttribute('style')) root.removeAttribute('style');
+    root.classList.remove('theme-fade');
+    clock = null;
   };
-  var close = function (refocus) {
-    if (!isOpen()) return;
-    menu.hidden = true;
-    button.setAttribute('aria-expanded', 'false');
-    if (refocus) button.focus();
-  };
-
-  var pick = function (value) {
-    close(true);
-    if (value === current) return;
-    // A pick that keeps the look (System while the system already looks that way) just applies.
-    if (looks(value) === looks(current) || !document.startViewTransition) { apply(value); return; }
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var r = button.getBoundingClientRect();
-    var x = r.left + r.width / 2, y = r.top + r.height / 2;
-    var w = root.clientWidth, h = window.innerHeight;
-    var radius = Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
-    var mode = still ? 'vt-fade' : 'vt-reveal';
-    root.classList.add(mode);
-    var t = document.startViewTransition(function () { apply(value); });
-    var done = function () { root.classList.remove(mode); };
-    t.finished.then(done, done);
-    if (!still) {
-      t.ready.then(function () {
-        root.animate(
-          { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
-          { duration: 600, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' }
-        );
-      }, function () {});
-    }
+  var paint = function (from, to, k) {
+    VARS.forEach(function (v, i) {
+      var c = from[i].map(function (x, j) { return Math.round(x + (to[i][j] - x) * k); });
+      root.style.setProperty(v, 'rgb(' + c.join(', ') + ')');
+    });
   };
 
-  button.addEventListener('click', function () { if (isOpen()) close(false); else open(); });
-  button.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowDown') { e.preventDefault(); open(0); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); open(items.length - 1); }
+  button.addEventListener('click', function () {
+    var next = looks() === 'dark' ? 'light' : 'dark';
+    var from = read();
+    if (clock) clock.cancel();
+    clear();
+    root.setAttribute('data-theme', next);
+    metas.forEach(function (m) { m.setAttribute('content', bars[next]); });
+    label();
+    var to = read();
+    if (still.matches || !root.animate || from.concat(to).indexOf(null) !== -1) return;
+    root.classList.add('theme-fade');
+    paint(from, to, 0);
+    var mine = clock = root.animate([{ '--theme-clock': '0' }, { '--theme-clock': '1' }], { duration: 250, easing: 'ease' });
+    var tick = function () {
+      if (clock !== mine) return;
+      var k = mine.effect.getComputedTiming().progress;
+      if (mine.playState === 'finished' || k === null) { clear(); return; }
+      paint(from, to, k);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   });
-  items.forEach(function (it) { it.addEventListener('click', function () { pick(it.getAttribute('data-theme-pick')); }); });
-  menu.addEventListener('keydown', function (e) {
-    var i = items.indexOf(document.activeElement);
-    if (e.key === 'ArrowDown') { e.preventDefault(); focusItem(i + 1); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); focusItem(i - 1); }
-    else if (e.key === 'Home') { e.preventDefault(); focusItem(0); }
-    else if (e.key === 'End') { e.preventDefault(); focusItem(items.length - 1); }
-    else if (e.key === 'Tab') close(false);
-  });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) close(true); });
-  document.addEventListener('click', function (e) { if (isOpen() && !wrap.contains(e.target)) close(false); });
+  if (light.addEventListener) light.addEventListener('change', label);
+  label();
 })();
