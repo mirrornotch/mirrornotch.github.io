@@ -5,6 +5,10 @@
 @font-face { font-family: "Plex"; src: url("fonts/IBMPlexSans-Regular-Latin1.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Plex"; src: url("fonts/IBMPlexSans-Medium-Latin1.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Plex"; src: url("fonts/IBMPlexSans-SemiBold-Latin1.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+/* Cyrillic for the Russian pages; declared after Latin1, so the browser takes it for these characters. */
+@font-face { font-family: "Plex"; src: url("fonts/IBMPlexSans-Regular-Cyrillic.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Plex"; src: url("fonts/IBMPlexSans-Medium-Cyrillic.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Plex"; src: url("fonts/IBMPlexSans-SemiBold-Cyrillic.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Plex Pi"; src: url("fonts/IBMPlexSans-Regular-Pi.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Plex Pi"; src: url("fonts/IBMPlexSans-Medium-Pi.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Plex Pi"; src: url("fonts/IBMPlexSans-SemiBold-Pi.woff2") format("woff2"); font-weight: 600; font-display: swap; }
@@ -244,6 +248,17 @@ footer.site .tm { margin-left: auto; max-width: 440px; font-size: 12.5px; line-h
 .doc-body .lead { margin-top: 0; }
 .doc .lead.t { color: var(--text); }
 .doc .date { margin-top: 14px; font-size: 14.5px; }
+/* Support: every question is a <details>, open in the HTML. Wide screens keep them open, with the contents column to
+   move around; on phones a script closes them, so the questions come first and an answer opens on a tap. */
+details.q > summary { list-style: none; cursor: pointer; }
+details.q > summary::-webkit-details-marker { display: none; }
+details.q > summary h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+details.q > summary h3::after { content: ""; flex: none; width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: translateY(-4px) rotate(45deg); }
+details.q[open] > summary h3::after { transform: translateY(0) rotate(-135deg); }
+@media (min-width: 901px) {
+  details.q > summary { pointer-events: none; cursor: auto; }
+  details.q > summary h3::after { display: none; }
+}
 .write { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
 .write .m { font-size: 14.5px; }
 .doc-page footer.site { margin-top: 120px; }
@@ -309,6 +324,13 @@ footer.site .tm { margin-left: auto; max-width: 440px; font-size: 12.5px; line-h
   .pic .widget-art { left: 30px; top: 16px; width: 26px; height: 19px; border-radius: 3px; }
   .item h3 { margin: 0 0 -2px; font-size: 17px; }
   .item p { font-size: 16px; line-height: 1.5; }
+  /* The picture and the title share a line and the text runs the full width under them: beside a 104 px picture a
+     column of text was too narrow, above all in Russian. */
+  .list { gap: 28px; }
+  .item { row-gap: 10px; align-items: center; }
+  .item .text { display: contents; }
+  .item h3 { grid-column: 2; grid-row: 1; margin: 0; }
+  .item p { grid-column: 1 / -1; grid-row: 2; }
 
   .start { padding-top: 56px; gap: 32px; }
   .start ol { margin-top: 18px; gap: 14px; font-size: 16px; line-height: 1.55; }
@@ -334,6 +356,10 @@ footer.site .tm { margin-left: auto; max-width: 440px; font-size: 12.5px; line-h
   .ai-done { font-size: 14px; }
   .write { flex-wrap: wrap; gap: 8px 14px; }
   .doc-page footer.site { margin-top: 56px; }
+  details.q { border-bottom: 1px solid var(--frame); }
+  details.q:first-child { border-top: 1px solid var(--frame); margin-top: 20px; }
+  details.q > summary h3 { margin: 0; padding: 15px 0; font-size: 17px; }
+  details.q[open] { padding-bottom: 10px; }
 }
 
 /* The narrowest phones: the logo, two links and the theme button still fit the header. */

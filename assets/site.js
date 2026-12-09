@@ -1,3 +1,8 @@
+// Labels the scripts write, in the page's language: Russian on the /ru/ pages, English elsewhere.
+var MN_TEXT = document.documentElement.lang === 'ru'
+  ? { play: 'Воспроизвести: ', pause: 'Пауза: ', copied: 'Скопировано', failed: 'Не удалось скопировать', toLight: 'Включить светлую тему', toDark: 'Включить тёмную тему' }
+  : { play: 'Play: ', pause: 'Pause: ', copied: 'Copied', failed: 'Copy failed', toLight: 'Switch to light theme', toDark: 'Switch to dark theme' };
+
 // The phone menu and the lesson videos on the home page; the contents column on Support and Privacy that marks where
 // you are.
 (function () {
@@ -22,7 +27,7 @@
     var sync = function () {
       var playing = !v.paused;
       play.classList.toggle('playing', playing);
-      play.setAttribute('aria-label', (playing ? 'Pause: ' : 'Play: ') + play.getAttribute('data-name'));
+      play.setAttribute('aria-label', (playing ? MN_TEXT.pause : MN_TEXT.play) + play.getAttribute('data-name'));
     };
     play.addEventListener('click', function () {
       if (v.paused) { v.held = false; v.play().catch(function () {}); } else { v.held = true; v.pause(); }
@@ -39,6 +44,17 @@
       });
     }, { threshold: 0.3 });
     videos.forEach(function (v) { seen.observe(v); });
+  }
+
+  // Support questions: a link to a question opens it (on phones the answers start closed).
+  var questions = Array.prototype.slice.call(document.querySelectorAll('details.q'));
+  if (questions.length) {
+    var openLinked = function () {
+      var d = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (d && d.tagName === 'DETAILS' && !d.open) { d.open = true; d.scrollIntoView(); }
+    };
+    openLinked();
+    window.addEventListener('hashchange', openLinked);
   }
 
   var toc = document.querySelector('.toc');
@@ -72,8 +88,8 @@
       var text = source.content.textContent.trim();
       var say = function (word) { if (done) { done.textContent = word; setTimeout(function () { done.textContent = ''; }, 2500); } };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () { say('Copied'); }, function () { say('Copy failed'); });
-      } else { say('Copy failed'); }
+        navigator.clipboard.writeText(text).then(function () { say(MN_TEXT.copied); }, function () { say(MN_TEXT.failed); });
+      } else { say(MN_TEXT.failed); }
     });
   });
 })();
@@ -93,7 +109,7 @@
   var VARS = ['--bg', '--cell', '--raise', '--frame', '--line', '--phone', '--text', '--muted', '--btn', '--btntext', '--amber', '--amtext'];
   var clock = null;
   var looks = function () { return root.getAttribute('data-theme') || (light.matches ? 'light' : 'dark'); };
-  var label = function () { button.setAttribute('aria-label', looks() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); };
+  var label = function () { button.setAttribute('aria-label', looks() === 'dark' ? MN_TEXT.toLight : MN_TEXT.toDark); };
   var read = function () {
     var cs = getComputedStyle(root);
     return VARS.map(function (v) {
