@@ -3,12 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // A visitor whose system language is Russian lands on the Russian page, unless they came here from this site
+    // (the English link on a Russian page, or a link between English pages).
+    (function () {
+      try {
+        var lang = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+        var ref = document.referrer;
+        if (lang.slice(0, 2) === 'ru' && (!ref || ref.indexOf(location.origin + '/') !== 0)) location.replace('/ru' + location.pathname + location.search + location.hash);
+      } catch (e) {}
+    })();
+  </script>
   <title>Mirror Notch: your Mac's notch, on your iPhone</title>
   <meta name="description" content="Mirror Notch puts what's playing on your Mac or PC, its battery and the files you drop on the notch or the top bar into your iPhone's Dynamic Island.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#131311" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://mirrornotch.github.io/">
+  <link rel="alternate" hreflang="en" href="https://mirrornotch.github.io/">
+  <link rel="alternate" hreflang="ru" href="https://mirrornotch.github.io/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://mirrornotch.github.io/">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
   <link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
@@ -19,6 +33,8 @@
   <meta property="og:title" content="Mirror Notch">
   <meta property="og:description" content="Your Mac's notch, on your iPhone.">
   <meta property="og:url" content="https://mirrornotch.github.io/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:image" content="https://mirrornotch.github.io/assets/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -41,7 +57,7 @@
     <section class="hero">
       <div class="copy">
         <h1>Your Mac's notch, on your iPhone.</h1>
-        <p class="sub m">Mirror Notch puts what's playing on your Mac or PC, its battery and the files you drop on the notch or the top bar into your iPhone's Dynamic Island.<span class="wide"> Tap pause on the iPhone and the computer pauses.</span></p>
+        <p class="sub m">Mirror Notch puts what's playing on your Mac or PC, its battery and the files you drop on the notch or the top bar into your iPhone's Dynamic Island.</p>
         <div class="get">
           <a class="btn p w" href="https://apps.apple.com/app/id6834769938">Buy on the App Store</a>
           <p class="note m narrow">Open this page on your Mac or PC to get the app for it.</p>
@@ -188,6 +204,7 @@
     <a class="brand" href="./"><svg viewBox="0 0 112 112" aria-hidden="true"><rect x="2" y="2" width="108" height="108" rx="25" fill="none" stroke="currentColor" stroke-width="5" opacity=".35"/><rect x="28" y="22" width="56" height="17" rx="8.5" fill="currentColor"/><circle cx="56" cy="56" r="6.5" style="fill:var(--amber)"/><rect x="38" y="72" width="36" height="14" rx="7" fill="currentColor"/></svg>Mirror Notch</a>
     <a class="m" href="privacy/">Privacy Policy</a>
     <a class="m" href="support/">Support</a>
+    <a class="m" href="/ru/" lang="ru" hreflang="ru">Русский</a>
     <span class="tm m">iPhone, Mac and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries. Windows is a trademark of the Microsoft group of companies.</span>
   </footer>
 </div>
