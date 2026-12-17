@@ -157,3 +157,37 @@ var MN_TEXT = document.documentElement.lang === 'ru'
   if (light.addEventListener) light.addEventListener('change', label);
   label();
 })();
+
+// Phones: the hero's App Store button docks at the bottom of the screen once it has scrolled away, and leaves again
+// where the page's other App Store buttons, the card of the other app or the footer come into view. The dock is a copy
+// of the hero's link, so its words and language follow the page; it is inert while hidden.
+(function () {
+  var hero = document.querySelector('.hero .btn.p');
+  if (!hero || !('IntersectionObserver' in window)) return;
+  var dock = document.createElement('div');
+  dock.className = 'dock';
+  dock.setAttribute('inert', '');
+  dock.appendChild(hero.cloneNode(true));
+  document.body.appendChild(dock);
+  var heroGone = false, ends = [];
+  var update = function () {
+    var on = heroGone && ends.length === 0;
+    dock.classList.toggle('on', on);
+    if (on) dock.removeAttribute('inert'); else dock.setAttribute('inert', '');
+  };
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { heroGone = !e.isIntersecting && e.boundingClientRect.top < 0; });
+    update();
+  }).observe(hero);
+  var watch = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var i = ends.indexOf(e.target);
+      if (e.isIntersecting && i < 0) ends.push(e.target);
+      if (!e.isIntersecting && i >= 0) ends.splice(i, 1);
+    });
+    update();
+  });
+  [].slice.call(document.querySelectorAll('main .btn.p, .sibling, footer.site')).forEach(function (el) {
+    if (el !== hero) watch.observe(el);
+  });
+})();
