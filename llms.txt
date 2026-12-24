@@ -8,7 +8,7 @@ The iPhone app is on the App Store. The Mac and Windows apps come from this site
 
 - [iPhone app on the App Store](https://apps.apple.com/app/id6834769938): iOS 17.2 or later. The Dynamic Island needs iPhone 14 Pro or later, except iPhone 16e and iPhone 17e; other iPhones show Mirror Notch on the Lock Screen.
 - [Mac app (DMG)](https://github.com/mirrornotch/mirrornotch.github.io/releases/latest/download/MirrorNotch.dmg): macOS 14 or later, notarized by Apple. Move it to Applications and open it; swing to paste needs Accessibility for Mirror Notch.
-- [Windows app (zip)](https://github.com/mirrornotch/mirrornotch.github.io/releases/latest/download/MirrorNotch-Windows.zip): Windows 10 (version 1809) or later, 64-bit. Unzip it and open MirrorNotch.exe; it isn't signed yet, so choose More info, then Run anyway, and allow it on private networks.
+- [Windows app (installer)](https://github.com/mirrornotch/mirrornotch.github.io/releases/latest/download/MirrorNotch-Setup.exe): Windows 10 (version 1809) or later, 64-bit. Open MirrorNotch-Setup.exe and click Install; it isn't signed yet, so choose More info, then Run anyway, and allow it on private networks.
 - Apple Watch is optional: watchOS 10 or later, and the gestures need the Mac app.
 
 ## Pages
